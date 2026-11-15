@@ -1,487 +1,357 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Outfit:wght@500;600;700&display=swap');
 
 :root {
-    /* =========================================
-       NUEVA PALETA CÁLIDA ME CAGEST
-    ========================================= */
-    --azul-oscuro: #653B2B;       /* Café oscuro */
-    --azul-principal: #D98242;    /* Naranja cálido */
-    --azul-boton: #A64B32;        /* Terracota */
-    --color-advertencia: #E6A23C; /* Mostaza */
+    /* Variables que modifica script.js (Configuración) */
+    --azul-oscuro: #0B2239;
+    --azul-principal: #2EC4B6;
+    --azul-boton: #178F85;
+    --fondo: #EEF5F4;
 
-    --fondo: #F5E6CC;             /* Crema */
     --blanco: #FFFFFF;
-    --borde: #E4CDB5;
-    --texto: #35251F;
-    --texto-secundario: #765849;
-
-    --verde: #80652F;             /* Oliva cálido */
-    --amarillo: #B7791F;
-    --rojo: #B83232;
-
-    --azul-claro: #F2D9C3;        /* Crema cálido */
+    --borde: #CFE0DE;
+    --texto: #0F2233;
+    --texto-secundario: #4F6A6A;
+    --verde: #2E9E6B;
+    --amarillo: #E0A100;
+    --naranja: #FF9F1C;
+    --rojo: #D62839;
+    --azul-claro: #DDF1EE;
+    --color-advertencia: #FF9F1C;
 }
 
-/* =========================================
-   CONFIGURACIÓN GENERAL
-========================================= */
-* {
-    box-sizing: border-box;
-    margin: 0;
-    padding: 0;
-}
+* { box-sizing: border-box; margin: 0; padding: 0; }
 
 body {
-    margin: 0;
-    padding: 0;
     background-color: var(--fondo);
     color: var(--texto);
-    font-family: inherit;
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 240px 1fr;
+    grid-template-rows: auto 1fr;
+    grid-template-areas:
+        "encabezado encabezado"
+        "menu       contenido";
+}
+
+body, input, button, select, textarea, label, small, p, a, td, th {
+    font-family: 'DM Sans', sans-serif !important;
+}
+h1, h2, h3, h4, legend {
+    font-family: 'Outfit', sans-serif !important;
 }
 
 /* =========================================
-   MENÚ DE NAVEGACIÓN
+   ENCABEZADO
+========================================= */
+header {
+    grid-area: encabezado;
+    background-color: var(--azul-oscuro);
+    color: #FFFFFF;
+    padding: 26px 40px;
+    text-align: left;
+    border-bottom: 4px solid var(--azul-principal);
+}
+header h1 { font-size: 2.4rem; font-weight: 700; letter-spacing: 1px; margin-bottom: 4px; }
+header h2 { font-size: 1.3rem; font-weight: 500; opacity: .95; }
+header p  { font-size: 1rem; opacity: .8; }
+
+/* =========================================
+   MENÚ LATERAL
 ========================================= */
 .menu-nav {
-    background-color: var(--azul-oscuro);
-    padding: 14px 20px;
-    text-align: center;
-    border-top: 1px solid rgba(255,255,255,0.1);
-    border-bottom: 1px solid rgba(255,255,255,0.1);
-    margin-top: 0 !important;
-    margin-bottom: 25px;
+    grid-area: menu;
+    background-color: var(--blanco);
+    border-right: 1px solid var(--borde);
+    padding: 22px 14px;
     display: flex;
-    justify-content: center;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 0;
-}
-
-.menu-nav a {
-    color: #F5E6CC;
-    text-decoration: none;
-    padding: 0 18px;
-    font-size: 0.95rem;
-    font-weight: 500;
-    transition: color 0.2s ease;
-    display: inline-flex;
-    align-items: center;
+    flex-direction: column;
     gap: 6px;
+    align-self: start;
+    position: sticky;
+    top: 0;
 }
-
-.menu-nav a:not(:last-child):after {
-    content: "|";
-    margin-left: 18px;
-    color: rgba(255,255,255,0.3);
-    font-weight: 300;
+.menu-nav a {
+    color: var(--texto);
+    text-decoration: none;
+    padding: 12px 16px;
+    border-radius: 10px;
+    font-size: .95rem;
+    font-weight: 500;
+    transition: background-color .2s, color .2s;
 }
-
-.menu-nav a:hover,
+.menu-nav a:hover { background-color: var(--azul-claro); }
+.menu-nav a.actual,
 .menu-nav a.activo {
-    color: var(--azul-principal);
+    background-color: var(--azul-oscuro);
+    color: #FFFFFF;
     font-weight: 600;
+    text-decoration: none !important;
 }
 
 /* =========================================
-   BARRA WIZARD HORIZONTAL
+   CONTENIDO
+========================================= */
+main {
+    grid-area: contenido;
+    width: 100%;
+    max-width: 1000px;
+    padding: 28px 40px 50px;
+}
+.vista > h2 { font-size: 1.7rem; color: var(--azul-oscuro); margin-bottom: 4px; }
+.vista > p  { color: var(--texto-secundario); margin-bottom: 20px; }
+
+/* =========================================
+   WIZARD
 ========================================= */
 .wizard-bar {
     display: flex;
-    flex-direction: row;
     justify-content: space-between;
     align-items: center;
-    margin-bottom: 30px;
-    background-color: #FFFFFF;
-    padding: 20px 30px;
-    border-radius: 12px;
-    box-shadow: 0 2px 8px rgba(101,59,43,0.08);
+    margin-bottom: 26px;
+    background-color: var(--blanco);
+    padding: 18px 28px;
+    border-radius: 10px;
+    border: 1px solid var(--borde);
 }
-
-.wizard-bar .line {
-    flex: 1;
-    height: 2px;
-    background: var(--borde);
-    margin: 0 12px;
-}
+.wizard-bar .line { flex: 1; height: 3px; background: var(--borde); margin: 0 12px; border-radius: 2px; }
 
 .wizard-paso-item {
     display: flex;
     align-items: center;
     justify-content: center;
-    width: 42px;
-    height: 42px;
-    border-radius: 50%;
-    background-color: #F2D9C3;
+    width: 44px;
+    height: 44px;
+    border-radius: 14px;
+    background-color: var(--blanco);
+    border: 2px solid var(--borde);
     color: var(--texto-secundario);
     font-size: 1rem;
-    transition: all 0.3s ease;
+    transition: all .3s ease;
 }
-
 .wizard-paso-item.activo {
     background-color: var(--azul-boton);
+    border-color: var(--azul-boton);
     color: #FFFFFF;
-    box-shadow: 0 0 0 4px rgba(166,75,50,0.15);
+    box-shadow: 0 0 0 4px rgba(23, 143, 133, .2);
 }
-
 .wizard-paso-item.completado {
     background-color: var(--verde);
+    border-color: var(--verde);
     color: #FFFFFF;
 }
 
-/* =========================================
-   VISIBILIDAD DE PASOS DEL WIZARD
-========================================= */
-.wizard-paso {
-    display: none !important;
-}
-
-.wizard-paso.paso-activo {
-    display: block !important;
-}
+.wizard-paso { display: none !important; }
+.wizard-paso.paso-activo { display: block !important; }
 
 /* =========================================
-   ENCABEZADO Y CONTENEDOR PRINCIPAL
-========================================= */
-header {
-    background-color: var(--azul-oscuro);
-    color: #FFFFFF;
-    padding: 40px 20px;
-    text-align: center;
-    margin-bottom: 0 !important;
-}
-
-header h1 {
-    font-size: 3rem;
-    font-weight: 700;
-    margin-bottom: 10px;
-}
-
-header h2 {
-    font-size: 1.6rem;
-    font-weight: 500;
-    margin-bottom: 8px;
-    opacity: 0.95;
-}
-
-header p {
-    font-size: 1.1rem;
-    opacity: 0.85;
-}
-
-main {
-    width: 100%;
-    max-width: 900px;
-    margin: 0 auto;
-    padding: 0 40px 40px 40px;
-}
-
-/* =========================================
-   FORMULARIOS Y SECCIONES
+   TARJETAS Y FORMULARIOS
 ========================================= */
 fieldset {
     background-color: var(--blanco);
     border: 1px solid var(--borde);
-    border-radius: 12px;
+    border-left: 6px solid var(--azul-principal);
+    border-radius: 8px;
     padding: 24px;
     margin-bottom: 22px;
-    box-shadow: 0 10px 25px -5px rgba(101,59,43,0.12),
-                0 8px 10px -6px rgba(101,59,43,0.08);
-    transition: box-shadow 0.3s ease;
+    box-shadow: 0 4px 14px rgba(11, 34, 57, .07);
 }
-
 legend {
-    color: var(--azul-oscuro);
-    background-color: var(--azul-claro);
-    padding: 7px 14px;
-    border-radius: 8px;
-    font-weight: bold;
-    margin-bottom: 12px;
+    color: #FFFFFF;
+    background-color: var(--azul-oscuro);
+    padding: 6px 16px;
+    border-radius: 6px;
+    font-weight: 600;
+    font-size: .95rem;
 }
+fieldset h4 { margin: 18px 0 8px; color: var(--azul-oscuro); }
 
 label {
     display: block;
     color: var(--texto-secundario);
-    font-size: 0.92rem;
+    font-size: .9rem;
     font-weight: 600;
-    margin-bottom: 6px;
-    margin-top: 10px;
+    margin: 10px 0 6px;
 }
+.checkbox-linea label,
+.input-group > div > label { display: inline-block; margin: 0; }
 
-/* =========================================
-   CAMPOS DE FORMULARIO
-   SUBRAYADO DINÁMICO
-========================================= */
-input:not([type="checkbox"]):not([type="radio"]):not([type="submit"]):not([type="reset"]):not([type="color"]),
+.grid-2-col { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 22px; }
+.span-2 { grid-column: span 2; }
+.input-group { margin-bottom: 6px; }
+
+/* Campos tipo caja */
+input:not([type="checkbox"]):not([type="radio"]):not([type="submit"]):not([type="reset"]):not([type="color"]):not([type="range"]):not([type="file"]):not([type="image"]):not([type="hidden"]),
 select,
 textarea {
     width: 100%;
-    padding: 10px 0;
-    background: transparent;
-    border: none;
-    border-bottom: 2px solid var(--borde);
-    border-radius: 0;
+    padding: 10px 12px;
+    background-color: #FAFFFE;
+    border: 1.5px solid var(--borde);
+    border-radius: 10px;
     color: var(--texto);
-    font-family: inherit;
-    font-size: 0.95rem;
+    font-size: .95rem;
     outline: none;
-    box-shadow: none;
-    transition: border-color 0.3s ease;
+    transition: border-color .2s, box-shadow .2s;
 }
-
-input:focus,
-select:focus,
-textarea:focus {
-    outline: none;
-    border-bottom-color: var(--azul-boton);
-    box-shadow: none;
+input:focus, select:focus, textarea:focus {
+    border-color: var(--azul-boton);
+    box-shadow: 0 0 0 3px rgba(23, 143, 133, .18);
 }
+input.campo-lleno { border-color: var(--verde); }
 
-input.campo-lleno {
-    border-bottom-color: var(--verde);
-}
+input[type="checkbox"], input[type="radio"] { accent-color: var(--azul-boton); width: 18px; height: 18px; }
+input[type="color"] { width: 64px; height: 38px; border: 1.5px solid var(--borde); border-radius: 8px; background: none; cursor: pointer; padding: 2px; }
+input[type="file"] { font-size: .9rem; color: var(--texto-secundario); }
+input[type="range"] { accent-color: var(--azul-boton); }
 
-select,
-input[type="date"] {
-    border: none !important;
-    border-bottom: 2px solid var(--borde) !important;
-    border-radius: 0 !important;
-    background-color: transparent !important;
-}
-
-/* =========================================
-   VALIDACIONES Y ERRORES
-========================================= */
-input[type="text"].campo-error,
-input[type="email"].campo-error,
-input[type="tel"].campo-error,
-input[type="password"].campo-error,
-input[type="url"].campo-error,
-input[type="date"].campo-error,
-input[type="time"].campo-error,
-input[type="month"].campo-error,
-input[type="number"].campo-error,
-select.campo-error,
-textarea.campo-error {
-    border: none !important;
-    border-bottom: 2px solid var(--rojo) !important;
-    border-radius: 0 !important;
-    background-color: transparent !important;
+/* Errores */
+input.campo-error, select.campo-error, textarea.campo-error {
+    border-color: var(--rojo) !important;
+    background-color: #FFF4F5 !important;
     box-shadow: none !important;
 }
+.mensaje-error-campo { color: var(--rojo) !important; font-size: .8rem; font-weight: 500; margin: 4px 0 8px; display: block; }
 
-.mensaje-error-campo {
-    color: var(--rojo) !important;
-    font-size: 0.8rem;
-    font-weight: 500;
-    margin-top: 4px;
-    margin-bottom: 8px;
-    display: block;
+.ayuda { display: block; color: var(--texto-secundario); font-size: .82rem; margin-top: 4px; }
+.etiqueta-tipo {
+    display: inline-block;
+    background: var(--azul-claro);
+    color: var(--azul-oscuro);
+    font-size: .72rem;
+    font-weight: 700;
+    padding: 2px 10px;
+    border-radius: 999px;
+    margin-left: 6px;
+    vertical-align: middle;
 }
 
 /* =========================================
-   TABLAS Y EDAD
+   TABLAS
 ========================================= */
 table {
     width: 100%;
-    border-collapse: collapse;
+    border-collapse: separate;
+    border-spacing: 0;
     margin: 15px 0;
     background-color: var(--blanco);
-    border-radius: 8px;
+    border: 1px solid var(--borde);
+    border-radius: 10px;
     overflow: hidden;
 }
+th, td { padding: 11px 12px; text-align: left; border-bottom: 1px solid var(--borde); font-size: .9rem; }
+th { background-color: var(--azul-oscuro); color: #FFFFFF; font-size: .78rem; text-transform: uppercase; letter-spacing: .5px; }
+tr:nth-child(even) td { background-color: #F5FAF9; }
+tr:last-child td { border-bottom: none; }
 
-th,
-td {
-    padding: 10px 12px;
-    text-align: left;
-    border: 1px solid var(--borde);
-    font-size: 0.9rem;
-}
+/* Estatus de citas */
+.estatus { display: inline-block; padding: 3px 12px; border-radius: 999px; font-size: .78rem; font-weight: 700; }
+.estatus--programada   { background: #D8F3F0; color: #0E6B63; }
+.estatus--atendida     { background: #DDF3E6; color: #1F7A4A; }
+.estatus--cancelada    { background: #FBE0E3; color: #A61E2D; }
+.estatus--reprogramada { background: #FFEBCB; color: #9A5B00; }
 
-th {
-    background-color: var(--azul-oscuro);
-    color: var(--blanco);
-    text-transform: uppercase;
-    font-size: 0.8rem;
-}
-
+/* =========================================
+   EDAD Y MENSAJES
+========================================= */
 #resultadoEdad {
-    padding: 10px 12px;
-    margin-top: 8px;
-    border: 1px solid var(--borde);
-    border-radius: 8px;
+    padding: 10px 14px;
+    margin-top: 10px;
+    border-left: 4px solid var(--borde);
+    border-radius: 6px;
     background-color: var(--fondo);
     font-size: 13px;
     font-weight: 600;
 }
+.edad-estado--mayor { color: #1F7A4A; background-color: #DDF3E6 !important; border-left-color: var(--verde) !important; }
+.edad-estado--menor { color: #9A5B00; background-color: #FFEBCB !important; border-left-color: var(--naranja) !important; }
+.edad-estado--error { color: var(--rojo); background-color: #FBE0E3 !important; border-left-color: var(--rojo) !important; }
 
-.edad-estado--mayor {
-    color: #80652F;
-    background-color: #F3EAD4 !important;
-    border-color: #DCC99F !important;
-}
-
-.edad-estado--menor {
-    color: #9A621A;
-    background-color: #FFF1D5 !important;
-    border-color: #EBCB8A !important;
-}
-
-.edad-estado--error {
-    color: var(--rojo);
-    background-color: #FFF0E8 !important;
-    border-color: #E8B5A5 !important;
-}
-
-/* =========================================
-   VISTA PREVIA DE WHATSAPP
-========================================= */
-.preview-card {
-    background: var(--fondo);
-    border: 1px dashed var(--borde);
-    padding: 15px;
-    border-radius: 8px;
-    margin-top: 15px;
-    text-align: center;
-}
-
-.preview-box {
-    width: 120px;
-    height: 120px;
-    margin: 10px auto;
-    border: 1px solid var(--borde);
-    background: var(--blanco);
-    display: flex;
-    align-items: center;
-    justify-content: center;
+.alerta, .mensaje-simulacion {
+    background-color: #FBE0E3;
+    color: #A61E2D;
+    border-left: 4px solid var(--rojo);
+    padding: 12px 14px;
     border-radius: 6px;
-    overflow: hidden;
-}
-
-.preview-box img {
-    max-width: 100%;
-    max-height: 100%;
-}
-
-/* =========================================
-   VISIBILIDAD Y ESTADOS
-========================================= */
-.oculta {
-    display: none !important;
-}
-
-.bloque-deshabilitado {
-    opacity: 0.6;
-    pointer-events: none;
-}
-
-.checkbox-linea {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    margin: 10px 0;
-}
-
-/* =========================================
-   ALERTAS Y MENSAJES
-========================================= */
-.alerta,
-.mensaje-simulacion {
-    background-color: #FFF0E8;
-    color: var(--rojo);
-    border: 1px solid #E8B5A5;
-    padding: 12px;
-    border-radius: 8px;
     margin-bottom: 20px;
     font-weight: 500;
 }
-
-.mensaje-simulacion {
-    background-color: #F3EAD4;
-    color: #80652F;
-    border-color: #DCC99F;
-}
+.mensaje-simulacion { background-color: #DDF3E6; color: #1F7A4A; border-left-color: var(--verde); }
+.nota-cp { font-size: .85rem; color: var(--texto-secundario); margin-top: 6px; }
 
 /* =========================================
-   CAMPO DE CONTRASEÑA
-   BOTÓN DE VISIBILIDAD
+   VISTA PREVIA QR
 ========================================= */
-.campo-password {
-    position: relative;
-    width: 100%;
-    display: flex;
-    align-items: center;
-}
+.preview-card { background: var(--fondo); border: 2px dashed var(--borde); padding: 16px; border-radius: 10px; margin-top: 16px; text-align: center; }
+.preview-box { width: 120px; height: 120px; margin: 10px auto; border: 1px solid var(--borde); background: var(--blanco); display: flex; align-items: center; justify-content: center; border-radius: 10px; overflow: hidden; color: var(--texto-secundario); }
+.preview-box img { max-width: 100%; max-height: 100%; }
+.preview-error { color: var(--rojo); font-size: .85rem; text-align: center; }
+.preview-acciones { display: flex; align-items: center; justify-content: center; gap: 12px; flex-wrap: wrap; font-size: .85rem; }
+.preview-note, .preview-text { font-size: .85rem; color: var(--texto-secundario); }
 
-.campo-password input {
-    width: 100%;
-    padding-right: 40px !important;
-}
+/* =========================================
+   UTILIDADES
+========================================= */
+.oculta { display: none !important; }
+.bloque-deshabilitado { opacity: .55; pointer-events: none; }
+.checkbox-linea { display: flex; align-items: center; gap: 10px; margin: 12px 0; }
 
+/* =========================================
+   CONTRASEÑA
+========================================= */
+.campo-password { position: relative; width: 100%; display: flex; align-items: center; }
+.campo-password input { width: 100%; padding-right: 44px !important; }
 .campo-password .btn-ojo {
     position: absolute;
-    right: 5px;
-    bottom: 8px;
+    right: 6px;
+    top: 50%;
+    transform: translateY(-50%) !important;
     background: transparent !important;
     border: none !important;
     box-shadow: none !important;
     padding: 4px 8px;
-    cursor: pointer;
     color: var(--texto-secundario);
     font-size: 1rem;
-    transition: color 0.2s ease;
     width: auto;
     height: auto;
-    transform: none !important;
 }
-
-.campo-password .btn-ojo:hover {
-    background: transparent !important;
-    color: var(--azul-boton);
-    transform: none !important;
-}
+.campo-password .btn-ojo:hover { background: transparent !important; color: var(--azul-boton); }
 
 /* =========================================
    BOTONES
 ========================================= */
-.btn-group {
-    display: flex;
-    justify-content: space-between;
-    margin-top: 25px;
-}
+.btn-group { display: flex; justify-content: space-between; align-items: center; margin-top: 26px; gap: 10px; }
+.btn-group.right { justify-content: flex-end; }
 
-.btn-group.right {
-    justify-content: flex-end;
-}
-
-button,
-input[type="submit"],
-input[type="reset"] {
-    padding: 11px 20px;
-    border: none;
-    border-radius: 8px;
+button, input[type="submit"], input[type="reset"] {
+    padding: 10px 22px;
+    border: 2px solid transparent;
+    border-radius: 999px;
     background-color: var(--azul-boton);
-    color: var(--blanco);
-    font-size: 0.95rem;
-    font-weight: 600;
+    color: #FFFFFF;
+    font-size: .95rem;
+    font-weight: 700;
     cursor: pointer;
-    transition: background-color 0.2s, transform 0.2s;
+    transition: background-color .2s, transform .2s, color .2s;
 }
+button:hover, input[type="submit"]:hover { background-color: var(--azul-oscuro); transform: translateY(-1px); }
+button:disabled, input:disabled { cursor: not-allowed; }
+input[type="submit"]:disabled { opacity: .5; transform: none; }
 
-button:hover,
-input[type="submit"]:hover {
-    background-color: var(--azul-oscuro);
-    transform: translateY(-1px);
+.btn-secondary, input[type="reset"] {
+    background-color: transparent;
+    color: var(--azul-oscuro);
+    border-color: var(--azul-oscuro);
 }
+.btn-secondary:hover, input[type="reset"]:hover { background-color: var(--azul-claro); color: var(--azul-oscuro); }
 
 /* =========================================
-   BOTONES SECUNDARIOS
+   RESPONSIVO
 ========================================= */
-.btn-secondary,
-input[type="reset"] {
-    background-color: #F2D9C3;
-    color: var(--azul-oscuro);
-}
-
-.btn-secondary:hover {
-    background-color: #E4CDB5;
+@media (max-width: 800px) {
+    body { grid-template-columns: 1fr; grid-template-areas: "encabezado" "menu" "contenido"; }
+    .menu-nav { flex-direction: row; flex-wrap: wrap; position: static; border-right: none; border-bottom: 1px solid var(--borde); }
+    main { padding: 22px 18px 40px; }
+    .grid-2-col { grid-template-columns: 1fr; }
+    .span-2 { grid-column: auto; }
+    .wizard-bar { padding: 14px; }
 }

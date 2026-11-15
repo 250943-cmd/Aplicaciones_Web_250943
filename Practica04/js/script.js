@@ -52,12 +52,12 @@ function urlValida(v, host) {
         return (/^https?:$/.test(u.protocol) && u.hostname.toLowerCase().endsWith(host)) ||
             "Escribe una URL de " + host + " válida.";
     } catch (e) {
-        return "Escribe una URL válida (ej. https://" + host + "/usuario).";
+        return "Escribe la URL correcta ";
     }
 }
 
 const VALIDADORES = {
-    correo: v => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v) || "Escribe un correo válido: usuario@dominio.ext.",
+    correo: v => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v) || "Escribe un correo válido",
     telefono: v => {
         const d = v.replace(/\D/g, "");
         return (/^\+?[\d\s().-]+$/.test(v) && d.length >= 10 && d.length <= 13) ||
@@ -69,8 +69,7 @@ const VALIDADORES = {
     contrasena: v => /^(?=.*[A-Z])(?=.*[^A-Za-z0-9\s])\S{15,}$/.test(v) ||
         "Mínimo 15 caracteres, una mayúscula y un símbolo especial, sin espacios.",
     confirmarContrasena: v => v === document.getElementById("contrasena").value || "Las contraseñas no coinciden.",
-    rfc: v => /^[A-ZÑ&]{3,4}\d{6}[A-Z0-9]{3}$/i.test(v) || "Escribe un RFC válido (ej. ABCD010203XYZ).",
-    cpFiscal: v => /^\d{5}$/.test(v) || "El código postal fiscal debe tener 5 dígitos.",
+    rfc: v => /^[A-ZÑ&]{3,4}\d{6}[A-Z0-9]{3}$/i.test(v) || "Tu  RFC no es valido ",    cpFiscal: v => /^\d{5}$/.test(v) || "El código postal fiscal debe tener 5 dígitos.",
     codigoPostal: v => {
         const pais = document.getElementById("pais");
         if (pais && norm(pais.value) !== "mexico") return true;
@@ -265,14 +264,12 @@ document.addEventListener("DOMContentLoaded", function () {
         if (!chk.checked) {
             limpiarError(target);
             if (target.type === "file") resetPreview(); else target.value = "";
-            evaluarCampo(target);
         }
     }
     document.querySelectorAll("[data-social]").forEach(chk => {
         chk.addEventListener("change", () => syncSocial(chk));
         syncSocial(chk);
     });
-
     // 6. Facturación opcional
     const chkFact = document.getElementById("quiereFactura");
     function syncFactura() {
@@ -368,6 +365,7 @@ document.addEventListener("DOMContentLoaded", function () {
         });
     }
 
+    // 9. Citas: filtro por mes o por semana
     const radiosFiltro = document.querySelectorAll('input[name="appoimentFilter"]');
     if (radiosFiltro.length) {
         const grupoMes = document.getElementById("grupoMes");
@@ -382,6 +380,7 @@ document.addEventListener("DOMContentLoaded", function () {
         radiosFiltro.forEach(r => r.addEventListener("change", sync));
         sync();
     }
+
     // 10. Salidas de almacén: el catálogo depende de la categoría
     const radiosCat = document.querySelectorAll('input[name="ressourceCategory"]');
     if (radiosCat.length) {
@@ -409,6 +408,7 @@ document.addEventListener("DOMContentLoaded", function () {
         radiosCat.forEach(r => r.addEventListener("change", llenar));
         llenar();
     }
+
     // 11. Configuración de colores en tiempo real
     const primaryColorInput = document.getElementById("primaryColor");
     const bgColorInput = document.getElementById("backgroundColor");
@@ -427,7 +427,7 @@ document.addEventListener("DOMContentLoaded", function () {
         });
     }
 
-    // 12. Control interactivo de volumen, porcentaje y botón de silencio (¡Pégalo aquí abajo!)
+    // 12. Control interactivo de volumen, porcentaje y botón de silencio
     const rangeVolume = document.getElementById("soundsVolume");
     const spanVolumenTexto = document.getElementById("volumenTexto");
     const btnMute = document.getElementById("muteSounds");
@@ -442,7 +442,7 @@ document.addEventListener("DOMContentLoaded", function () {
             spanVolumenTexto.textContent = val;
             if (val > 0) {
                 volumenAnterior = val;
-                btnMute.style.backgroundColor = ""; 
+                btnMute.style.backgroundColor = "";
                 btnMute.style.color = "";
                 iconoBotonAudio.className = "fas fa-volume-high";
                 textoBotonAudio.textContent = "Silenciar sonidos";
@@ -473,17 +473,18 @@ document.addEventListener("DOMContentLoaded", function () {
             }
         });
     }
-// 13. Vista previa de la foto de perfil en círculo
+
+    // 13. Vista previa de la foto de perfil en círculo
     const userPhotoInput = document.getElementById("userPhoto");
     const avatarPreview = document.getElementById("avatarPreview");
     const avatarPlaceholder = document.getElementById("avatarPlaceholder");
 
     if (userPhotoInput && avatarPreview && avatarPlaceholder) {
-        userPhotoInput.addEventListener("change", function(e) {
+        userPhotoInput.addEventListener("change", function (e) {
             const file = e.target.files[0];
             if (file && file.type.startsWith("image/")) {
                 const reader = new FileReader();
-                reader.onload = function(evt) {
+                reader.onload = function (evt) {
                     avatarPreview.src = evt.target.result;
                     avatarPreview.style.display = "block";
                     avatarPlaceholder.style.display = "none";
@@ -496,5 +497,4 @@ document.addEventListener("DOMContentLoaded", function () {
             }
         });
     }
-}); 
-
+});
